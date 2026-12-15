@@ -1,0 +1,9 @@
+{
+  "name": "anon-inbox",
+  "version": "1.1.0",
+  "description": "Anonymous message page with a password-protected inbox",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "pg": "^8.13.0" },
+  "engines": { "node": ">=18" }
+}
