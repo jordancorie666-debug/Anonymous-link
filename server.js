@@ -66,9 +66,11 @@ function body(req, limit = 10000) {
     req.on('error', rej);
   });
 }
-function sameOrigin(req) {
+function sameOrigin(req) { // blocks cross-site form posts; tolerant of hosting proxies
+  const sfs = req.headers['sec-fetch-site'];
+  if (sfs) return sfs === 'same-origin' || sfs === 'none';
   const o = req.headers.origin; if (!o) return true;
-  try { return new URL(o).host === req.headers.host; } catch { return false; }
+  try { const h = new URL(o).host; return h === req.headers.host || h === req.headers['x-forwarded-host']; } catch { return false; }
 }
 
 const CSS = `
